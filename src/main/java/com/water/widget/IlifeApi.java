@@ -131,7 +131,7 @@ public class IlifeApi {
                 body.put("un", phone);
                 String url = GATEWAY + "/acc/login";
                 if (asApp) {
-                    url += "?sign=" + Signer.signAppLogin(phone, smsCode, BuildConfig.APP_SIGN_SALT);
+                    url += "?sign=" + Signer.signAppLogin(phone, smsCode, BuildConfig.SIGN_SALT);
                 } else {
                     body.put("openCode", "");
                     body.put("cid", CID);
