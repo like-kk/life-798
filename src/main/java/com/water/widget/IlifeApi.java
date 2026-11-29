@@ -131,7 +131,7 @@ public class IlifeApi {
                 body.put("un", phone);
                 String url = GATEWAY + "/acc/login";
                 if (asApp) {
-                    url += "?sign=" + Signer.signAppLogin(phone, smsCode, BuildConfig.APP_SIGN_SALT);
+                    url += "?sign=" + Signer.signAppLogin(phone, smsCode, BuildConfig.SIGN_SALT);
                 } else {
                     body.put("openCode", "");
                     body.put("cid", CID);
@@ -139,7 +139,7 @@ public class IlifeApi {
                 String resp = httpRawApp("POST", url, body.toString(), null,
                         asApp ? "1,1" : "1,5", asApp ? "3.1.9" : "2.0.83");
                 cb.onResult(new JSONObject(resp), null);
-            } catch (java.io.IOException | JSONException e) {
+            } catch (java.io.IOException | JSONException | IllegalStateException e) {
                 cb.onResult(null, e.getMessage());
             }
         }).start();
