@@ -58,7 +58,7 @@ public class Signer {
     /** App 短信登录：无时间桶和账号尾部，只签本次手机号与验证码。 */
     static String signAppLogin(String phone, String smsCode, String salt) {
         if (salt == null || salt.isEmpty()) {
-            throw new IllegalStateException("APP_SIGN_SALT 未配置");
+            throw new IllegalStateException("SIGN_SALT 未配置");
         }
         return md5("authCode=" + smsCode + "&un=" + phone + salt);
     }
