@@ -45,8 +45,27 @@ jobs:
         with:
           gradle-version: '9.5.0'
 
-      - name: Use offline test configuration
-        run: cp secrets.properties.example secrets.properties
+      - name: Configure API credentials
+        id: api-config
+        env:
+          API_GATEWAY: ${{ secrets.API_GATEWAY }}
+          SIGN_SALT: ${{ secrets.SIGN_SALT }}
+          APP_SIGN_SALT: ${{ secrets.APP_SIGN_SALT }}
+          MINI_SIGN_SALT: ${{ secrets.MINI_SIGN_SALT }}
+          API_CID: ${{ secrets.API_CID }}
+        run: |
+          if [ -n "$API_GATEWAY" ] && [ -n "$SIGN_SALT" ] && [ -n "$APP_SIGN_SALT" ] && [ -n "$MINI_SIGN_SALT" ] && [ -n "$API_CID" ]; then
+            printf 'API_GATEWAY=%s\\n' "$API_GATEWAY" > secrets.properties
+            printf 'SIGN_SALT=%s\\n' "$SIGN_SALT" >> secrets.properties
+            printf 'APP_SIGN_SALT=%s\\n' "$APP_SIGN_SALT" >> secrets.properties
+            printf 'MINI_SIGN_SALT=%s\\n' "$MINI_SIGN_SALT" >> secrets.properties
+            printf 'API_CID=%s\\n' "$API_CID" >> secrets.properties
+            echo "mode=configured" >> "$GITHUB_OUTPUT"
+          else
+            cp secrets.properties.example secrets.properties
+            echo "mode=offline" >> "$GITHUB_OUTPUT"
+            echo "::warning::API secrets are incomplete; the APK will contain placeholder configuration and cannot log in."
+          fi
 
       - name: Run unit tests
         run: ./gradlew testDebugUnitTest --no-daemon --stacktrace --info
@@ -70,7 +89,7 @@ jobs:
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: WaterWidget-debug-apk
+          name: WaterWidget-debug-apk-${{ steps.api-config.outputs.mode }}
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
@@ -93,6 +112,8 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Install required Android SDK packages
         run: sdkmanager "platforms;android-37.0" "build-tools;36.0.0"
