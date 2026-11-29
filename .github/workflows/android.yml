@@ -55,11 +55,11 @@ jobs:
           API_CID: ${{ secrets.API_CID }}
         run: |
           if [ -n "$API_GATEWAY" ] && [ -n "$SIGN_SALT" ] && [ -n "$APP_SIGN_SALT" ] && [ -n "$MINI_SIGN_SALT" ] && [ -n "$API_CID" ]; then
-            printf 'API_GATEWAY=%s\\n' "$API_GATEWAY" > secrets.properties
-            printf 'SIGN_SALT=%s\\n' "$SIGN_SALT" >> secrets.properties
-            printf 'APP_SIGN_SALT=%s\\n' "$APP_SIGN_SALT" >> secrets.properties
-            printf 'MINI_SIGN_SALT=%s\\n' "$MINI_SIGN_SALT" >> secrets.properties
-            printf 'API_CID=%s\\n' "$API_CID" >> secrets.properties
+            printf 'API_GATEWAY=%s\n' "$API_GATEWAY" > secrets.properties
+            printf 'SIGN_SALT=%s\n' "$SIGN_SALT" >> secrets.properties
+            printf 'APP_SIGN_SALT=%s\n' "$APP_SIGN_SALT" >> secrets.properties
+            printf 'MINI_SIGN_SALT=%s\n' "$MINI_SIGN_SALT" >> secrets.properties
+            printf 'API_CID=%s\n' "$API_CID" >> secrets.properties
             echo "mode=configured" >> "$GITHUB_OUTPUT"
           else
             cp secrets.properties.example secrets.properties
