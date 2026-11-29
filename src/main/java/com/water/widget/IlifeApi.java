@@ -139,7 +139,7 @@ public class IlifeApi {
                 String resp = httpRawApp("POST", url, body.toString(), null,
                         asApp ? "1,1" : "1,5", asApp ? "3.1.9" : "2.0.83");
                 cb.onResult(new JSONObject(resp), null);
-            } catch (java.io.IOException | JSONException e) {
+            } catch (java.io.IOException | JSONException | IllegalStateException e) {
                 cb.onResult(null, e.getMessage());
             }
         }).start();
